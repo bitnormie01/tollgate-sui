@@ -1,4 +1,3 @@
-import type { SuiClient } from '@mysten/sui/client';
 import type { PaymentReceiptEvent, VerifyResult } from './types';
 
 export function bytesToHex(bytes: Uint8Array | number[]): string {
@@ -22,8 +21,20 @@ interface RawReceipt {
   timestamp_ms: string;
 }
 
+interface TransactionEvent {
+  type: string;
+  parsedJson: unknown;
+}
+
+interface ReceiptClient {
+  getTransactionBlock(options: {
+    digest: string;
+    options: { showEvents: true };
+  }): Promise<{ events?: TransactionEvent[] }>;
+}
+
 export async function readReceiptFromDigest(
-  client: SuiClient,
+  client: ReceiptClient,
   digest: string,
   packageId: string,
 ): Promise<PaymentReceiptEvent | null> {
