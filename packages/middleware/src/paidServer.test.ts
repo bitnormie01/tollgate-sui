@@ -1,11 +1,12 @@
 import { describe, it, expect, vi } from 'vitest';
 import type { Request, RequestHandler, Response } from 'express';
-import type { SuiClient } from '@mysten/sui/client';
 import type { ResourceConfig } from '@tollgate/shared/types';
+import { readReceiptFromDigest } from '@tollgate/shared/receipts';
 import { createPaidServer } from './paidServer';
 
 const PKG = '0xpkg';
 const mk = (id: string): ResourceConfig => ({ resourceId: id, coinType: `${PKG}::mock_usd::MOCK_USD`, price: '1000', recipient: '0xowner' });
+type SuiClient = Parameters<typeof readReceiptFromDigest>[0];
 
 function server() {
   const suiClient = { getTransactionBlock: vi.fn() } as unknown as SuiClient;
@@ -52,7 +53,13 @@ async function get(path: string): Promise<HandlerResult> {
       }),
     } as unknown as Response;
 
-    route.stack[0].handle(req, res, (err?: unknown) => {
+    const handler = route.stack[0];
+    if (!handler) {
+      reject(new Error(`route ${path} has no handlers`));
+      return;
+    }
+
+    handler.handle(req, res, (err?: unknown) => {
       if (err) {
         reject(err);
         return;

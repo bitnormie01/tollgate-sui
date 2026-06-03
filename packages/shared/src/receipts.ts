@@ -30,7 +30,7 @@ interface ReceiptClient {
   getTransactionBlock(options: {
     digest: string;
     options: { showEvents: true };
-  }): Promise<{ events?: TransactionEvent[] }>;
+  }): Promise<{ events?: TransactionEvent[] | null }>;
 }
 
 export async function readReceiptFromDigest(

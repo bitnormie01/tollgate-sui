@@ -1,9 +1,11 @@
 import express, { type Express } from 'express';
 import cors from 'cors';
-import type { SuiClient } from '@mysten/sui/client';
 import type { ResourceConfig } from '@tollgate/shared/types';
+import { readReceiptFromDigest } from '@tollgate/shared/receipts';
 import { tollgate } from './tollgate';
 import { cryptoPrice, fxRate, newsHeadlines } from './tools';
+
+type SuiClient = Parameters<typeof readReceiptFromDigest>[0];
 
 export interface PaidServerConfig {
   suiClient: SuiClient;
