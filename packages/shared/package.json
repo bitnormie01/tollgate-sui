@@ -1,0 +1,12 @@
+{
+  "name": "@tollgate/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./*": "./src/*.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": {
+    "@mysten/sui": "^2.17.0",
+    "zod": "^3.23.0"
+  }
+}
