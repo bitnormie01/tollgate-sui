@@ -1,0 +1,13 @@
+{
+  "name": "@tollgate/agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": { "./*": "./src/*.ts" },
+  "scripts": { "typecheck": "tsc --noEmit", "demo": "tsx src/runDemo.ts" },
+  "dependencies": {
+    "@mysten/sui": "^2.17.0",
+    "@tollgate/shared": "*",
+    "openai": "^6.41.0"
+  }
+}
