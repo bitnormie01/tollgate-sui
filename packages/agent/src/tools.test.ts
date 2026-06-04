@@ -10,7 +10,7 @@ describe('agent tools', () => {
   it('handlers call the tollgate fetch at the right path and return text', async () => {
     const tfetch = vi.fn().mockResolvedValue(new Response('{"priceUsd":3}', { status: 200 }));
     const handlers = createToolHandlers(tfetch, 'http://srv');
-    const out = await handlers.get_crypto_price({});
+    const out = await handlers.get_crypto_price!({});
     expect(out).toBe('{"priceUsd":3}');
     expect(tfetch).toHaveBeenCalledWith('http://srv/tools/crypto-price');
   });

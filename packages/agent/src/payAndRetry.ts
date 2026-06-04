@@ -1,4 +1,4 @@
-import type { SuiClient } from '@mysten/sui/client';
+import type { SuiClient } from '@tollgate/shared/client';
 import type { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { PaymentChallengeSchema } from '@tollgate/shared/types';
 import { buildPayTx } from '@tollgate/shared/ptb';

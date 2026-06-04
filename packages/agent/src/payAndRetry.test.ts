@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { SuiClient } from '@mysten/sui/client';
+import type { SuiClient } from '@tollgate/shared/client';
 import type { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { createTollgateFetch, InsufficientBalanceError, ChallengeExpiredError } from './payAndRetry';
 
