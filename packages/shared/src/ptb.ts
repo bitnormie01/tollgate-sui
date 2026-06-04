@@ -1,5 +1,5 @@
 import { Transaction } from '@mysten/sui/transactions';
-import type { SuiClient } from '@mysten/sui/client';
+import type { SuiClient } from './client';
 import { prepareExactCoin } from './coins';
 import { hexToBytes } from './receipts';
 

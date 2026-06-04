@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import type { SuiClient } from '@mysten/sui/client';
+import type { SuiClient } from './client';
 import { Transaction } from '@mysten/sui/transactions';
 import { buildRegisterTx, buildPayTx, buildWithdrawTx } from './ptb';
 

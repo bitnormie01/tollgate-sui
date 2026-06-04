@@ -1,4 +1,4 @@
-import type { SuiClient } from '@mysten/sui/client';
+import type { SuiClient } from './client';
 import type { Transaction, TransactionObjectArgument } from '@mysten/sui/transactions';
 
 /**
